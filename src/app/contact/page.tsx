@@ -1,10 +1,11 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import Link from 'next/link';
-import { Mail, MessageCircle, Send, ArrowUpRight, Clock, ArrowRight, Globe, Twitter, Github, CheckCircle } from 'lucide-react';
+import { Mail, MessageCircle, Send, ArrowUpRight, Clock, ArrowRight, Github, CheckCircle, Linkedin } from 'lucide-react';
+import { XIcon } from '@/components/ui/XIcon';
 import { useState } from 'react';
 import { StaggerContainer, StaggerItem } from '@/components/ui/scroll-animation';
+import { socialMediaLinks } from '@/utils/social-links';
 
 export default function ContactPage() {
     const [focusedField, setFocusedField] = useState<string | null>(null);
@@ -24,8 +25,8 @@ export default function ContactPage() {
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
 
-        // Email recipients
-        const recipients = 'sainath@diigoo.com,nagasai@diigoo.com';
+        // Email recipients - Updated to include all three emails
+        const recipients = 'sainath@diigoo.com,nagasai@diigoo.com,vamshi@diigoo.com';
 
         // Create email subject
         const subject = `[ArthaChain Contact] ${formData.topic} - ${formData.name}`;
@@ -117,7 +118,7 @@ Sent from ArthaChain Contact Form`;
                         >
                             {[
                                 { icon: Mail, label: 'Email', value: 'sainath@diigoo.com', href: 'mailto:sainath@diigoo.com', color: '#ff4080' },
-                                { icon: MessageCircle, label: 'Discord', value: 'Join Our Community', href: '#', color: '#8c52ff' },
+                                { icon: MessageCircle, label: 'Discord', value: 'Join Our Community', href: socialMediaLinks.discord, color: '#8c52ff' },
                                 { icon: Clock, label: 'Response Time', value: 'Within 24 hours', href: null, color: '#ffc502' },
                             ].map((item, i) => {
                                 const Icon = item.icon;
@@ -241,7 +242,7 @@ Sent from ArthaChain Contact Form`;
                                     rows={5}
                                     placeholder="Your Message"
                                     required
-                                    className={`w-full px-6 py-5 border-4 bg-white text-black font-medium outline-none transition-all resize-none ${focusedField === 'message' ? 'border-[#ff4080]' : 'border-black'}`}
+                                    className={`w-full px-6 py-5 border-4 bg-white text-black font-medium outline-all transition-all resize-none ${focusedField === 'message' ? 'border-[#ff4080]' : 'border-black'}`}
                                     onFocus={() => setFocusedField('message')}
                                     onBlur={() => setFocusedField(null)}
                                 />
@@ -275,21 +276,28 @@ Sent from ArthaChain Contact Form`;
                         </div>
                     </StaggerItem>
 
-                    <div className="grid md:grid-cols-4 gap-6">
+                    <div className="grid md:grid-cols-5 gap-6">
                         {[
-                            { name: 'Twitter', handle: '@ArthaChain', icon: Twitter, color: '#ff4080' },
-                            { name: 'Discord', handle: 'Join Server', icon: MessageCircle, color: '#8c52ff' },
-                            { name: 'GitHub', handle: 'arthachain', icon: Github, color: '#ffc502' },
-                            { name: 'Telegram', handle: '@arthachain', icon: Globe, color: '#ff4080' },
+                            { name: 'Telegram', handle: '@arthachain', icon: Send, color: '#ff4080', href: 'https://t.me/arthachain' },
+                            { name: 'GitHub', handle: 'Arthachain', icon: Github, color: '#ffc502', href: 'https://github.com/Arthachain' },
+                            { name: 'LinkedIn', handle: 'arthachain', icon: Linkedin, color: '#0077b5', href: 'https://www.linkedin.com/company/arthachain' },
+                            { name: 'Discord', handle: 'Join Server', icon: MessageCircle, color: '#8c52ff', href: 'https://discord.gg/NN4R3jd63c' },
+                            { name: 'X (Twitter)', handle: '@arthachain', icon: 'XIcon', color: '#000000', href: 'https://x.com/arthachain' },
                         ].map((social, i) => {
                             const Icon = social.icon;
                             return (
                                 <StaggerItem key={i}>
                                     <a
-                                        href="#"
+                                        href={social.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                         className="block p-8 border border-white/10 hover:border-white/30 transition-all group"
                                     >
-                                        <Icon className="w-8 h-8 mb-4" style={{ color: social.color }} />
+                                        {social.icon === 'XIcon' ? (
+                                            <XIcon className="w-8 h-8 mb-4" size={32} />
+                                        ) : (
+                                            <Icon className="w-8 h-8 mb-4" style={{ color: social.color }} />
+                                        )}
                                         <h3 className="text-xl font-black mb-2">{social.name}</h3>
                                         <p className="text-gray-400 group-hover:text-white transition-colors">{social.handle}</p>
                                     </a>
@@ -322,8 +330,8 @@ Sent from ArthaChain Contact Form`;
                     <div className="flex flex-col md:flex-row gap-6 justify-center items-center">
                         {[
                             { text: 'Email Us', href: 'mailto:sainath@diigoo.com', primary: true },
-                            { text: 'Join Discord', href: '#', primary: false },
-                            { text: 'Follow on Twitter', href: '#', primary: false }
+                            { text: 'Join Discord', href: 'https://discord.gg/NN4R3jd63c', primary: false },
+                            { text: 'Follow on X (Twitter)', href: 'https://x.com/arthachain', primary: false }
                         ].map((link, i) => (
                             <StaggerItem key={i}>
                                 <a

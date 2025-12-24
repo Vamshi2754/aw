@@ -36,7 +36,7 @@ export interface TeamMember {
     bio: string;
     image: string;
     socials: {
-        twitter?: string;
+        x?: string;
         linkedin?: string;
         github?: string;
     };

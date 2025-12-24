@@ -1,12 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowUpRight, Github, Twitter, MessageCircle, Linkedin, Mail } from 'lucide-react';
-import { FlickeringGrid, useMediaQuery } from '@/components/ui/flickering-grid';
+import { ArrowUpRight, Github, MessageCircle, Linkedin, Mail } from 'lucide-react';
+import { FlickeringGrid } from '@/components/ui/flickering-grid';
+import { XIcon } from '@/components/ui/XIcon';
+import { handleDiscordLink } from '@/utils/social-links';
 
 export default function Footer() {
-    const tablet = useMediaQuery("(max-width: 1024px)");
-
     return (
         <footer className="relative w-full bg-black text-white overflow-hidden">
 
@@ -149,22 +149,33 @@ export default function Footer() {
                                 <p className="text-xs text-gray-500 font-bold uppercase tracking-wider mb-3">Social</p>
                                 <div className="space-y-3">
                                     {[
-                                        { name: 'Discord', icon: MessageCircle, href: 'https://discord.gg/arthachain' },
-                                        { name: 'X (Twitter)', icon: Twitter, href: 'https://twitter.com/arthachain' },
                                         { name: 'Telegram', icon: MessageCircle, href: 'https://t.me/arthachain' },
-                                        { name: 'GitHub', icon: Github, href: 'https://github.com/arthachain' },
-                                        { name: 'LinkedIn', icon: Linkedin, href: 'https://linkedin.com/company/arthachain' }
+                                        { name: 'GitHub', icon: Github, href: 'https://github.com/Arthachain' },
+                                        { name: 'LinkedIn', icon: Linkedin, href: 'https://www.linkedin.com/company/arthachain' },
+                                        { name: 'Discord', icon: MessageCircle, href: 'https://discord.gg/NN4R3jd63c' },
+                                        { name: 'X (Twitter)', icon: 'X', href: 'https://x.com/arthachain' }
                                     ].map((item, i) => (
-                                        <Link
+                                        <a
                                             key={i}
                                             href={item.href}
                                             target="_blank"
                                             rel="noopener noreferrer"
+                                            onClick={(e) => {
+                                                // Special handling for Discord links
+                                                if (item.href.includes('discord.gg')) {
+                                                    e.preventDefault();
+                                                    handleDiscordLink();
+                                                }
+                                            }}
                                             className="group/link flex items-center gap-3 text-sm hover:text-[#ff4080] transition-colors font-medium"
                                         >
-                                            <item.icon className="w-4 h-4 group-hover/link:rotate-12 transition-transform" />
+                                            {item.icon === 'X' ? (
+                                                <XIcon className="w-4 h-4 group-hover/link:rotate-12 transition-transform" size={16} />
+                                            ) : (
+                                                <item.icon className="w-4 h-4 group-hover/link:rotate-12 transition-transform" />
+                                            )}
                                             {item.name}
-                                        </Link>
+                                        </a>
                                     ))}
                                 </div>
                             </li>
@@ -176,20 +187,50 @@ export default function Footer() {
                 </div>
             </div>
 
-            {/* Flickering Grid Animation - CLEAN */}
-            <div className="relative w-full h-64 md:h-80 lg:h-96 overflow-hidden bg-black">
+            {/* Flickering Grid Animation - FULLY RESPONSIVE */}
+            <div className="relative w-full h-48 sm:h-56 md:h-64 lg:h-80 xl:h-96 overflow-hidden bg-black">
 
                 {/* Gradient Fade */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black z-10 opacity-80" />
 
-                {/* FlickeringGrid */}
-                <div className="absolute inset-0 mx-6 z-0">
+                {/* FlickeringGrid - Mobile Responsive */}
+                <div className="absolute inset-0 px-2 sm:px-4 md:px-6 z-0 block sm:hidden">
                     <FlickeringGrid
                         text="ARTHACHAIN"
-                        fontSize={tablet ? 70 : 120}
+                        fontSize={32}
+                        className="h-full w-full"
+                        squareSize={2}
+                        gridGap={2}
+                        color="#8c52ff"
+                        textColor="#ff4080"
+                        maxOpacity={0.5}
+                        flickerChance={0.15}
+                    />
+                </div>
+
+                {/* FlickeringGrid - Tablet Responsive */}
+                <div className="absolute inset-0 px-2 sm:px-4 md:px-6 z-0 hidden sm:block lg:hidden">
+                    <FlickeringGrid
+                        text="ARTHACHAIN"
+                        fontSize={60}
                         className="h-full w-full"
                         squareSize={3}
-                        gridGap={tablet ? 3 : 4}
+                        gridGap={3}
+                        color="#8c52ff"
+                        textColor="#ff4080"
+                        maxOpacity={0.5}
+                        flickerChance={0.15}
+                    />
+                </div>
+
+                {/* FlickeringGrid - Desktop Responsive */}
+                <div className="absolute inset-0 px-2 sm:px-4 md:px-6 z-0 hidden lg:block">
+                    <FlickeringGrid
+                        text="ARTHACHAIN"
+                        fontSize={120}
+                        className="h-full w-full"
+                        squareSize={4}
+                        gridGap={4}
                         color="#8c52ff"
                         textColor="#ff4080"
                         maxOpacity={0.5}

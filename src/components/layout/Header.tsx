@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Menu, X, ChevronDown } from 'lucide-react';
 
 interface NavDropdownItem {
@@ -66,11 +67,11 @@ const navigationItems: NavItem[] = [
             { label: 'Artha Collective', href: '/community/collective', description: 'Join our community' },
             { label: 'Ambassadors', href: '/community/ambassadors', description: 'Become an ambassador' },
             { label: 'Campus Program', href: '/community/campus', description: 'University initiatives' },
-            { label: 'Discord', href: 'https://discord.gg/arthachain', description: 'Join our Discord', external: true },
-            { label: 'X (Twitter)', href: 'https://twitter.com/arthachain', description: 'Follow us on X', external: true },
             { label: 'Telegram', href: 'https://t.me/arthachain', description: 'Join Telegram group', external: true },
-            { label: 'GitHub', href: 'https://github.com/arthachain', description: 'View source code', external: true },
-            { label: 'LinkedIn', href: 'https://linkedin.com/company/arthachain', description: 'Connect on LinkedIn', external: true },
+            { label: 'GitHub', href: 'https://github.com/Arthachain', description: 'View source code', external: true },
+            { label: 'LinkedIn', href: 'https://www.linkedin.com/company/arthachain', description: 'Connect on LinkedIn', external: true },
+            { label: 'Discord', href: 'https://discord.gg/NN4R3jd63c', description: 'Join our Discord', external: true },
+            { label: 'X (Twitter)', href: 'https://x.com/arthachain', description: 'Follow us on X', external: true },
         ],
     },
 ];
@@ -94,17 +95,15 @@ export default function Header() {
                 <nav className="flex items-center justify-between h-16 sm:h-20">
                     {/* Logo */}
                     <Link href="/" className="flex items-center gap-3 group">
-                        <div className="w-10 h-10 sm:w-11 sm:h-11 bg-black flex items-center justify-center group-hover:bg-[#8c52ff] transition-colors">
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                className="w-6 h-6 sm:w-7 sm:h-7"
-                                stroke="white"
-                                strokeWidth="2.5"
-                                strokeLinecap="square"
-                            >
-                                <path d="M12 2L12 22M2 12L22 12M5 5L19 19M19 5L5 19" />
-                            </svg>
+                        <div className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <Image
+                                src="/logo-192.png"
+                                alt="ArthaChain Logo"
+                                width={44}
+                                height={44}
+                                className="w-full h-full object-contain"
+                                priority
+                            />
                         </div>
                         <div className="flex items-baseline gap-2">
                             <span className="text-xl sm:text-[22px] font-black tracking-tight leading-none">ARTHACHAIN</span>

@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "export": "next build",
+    "deploy": "npm run export && firebase deploy",
+    "firebase:init": "firebase init",
+    "firebase:serve": "firebase serve"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.12",
@@ -27,7 +31,7 @@
     "color-bits": "^1.1.1",
     "framer-motion": "^12.23.25",
     "lucide-react": "^0.556.0",
-    "next": "16.0.8",
+    "next": "^16.0.10",
     "react": "19.2.1",
     "react-dom": "19.2.1",
     "react-icons": "^5.5.0",

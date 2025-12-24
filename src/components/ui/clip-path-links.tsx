@@ -1,7 +1,6 @@
 import React from "react";
 import {
     Github,
-    Twitter,
     MessageCircle,
     Send,
     FileText,
@@ -9,20 +8,23 @@ import {
     Newspaper,
     ExternalLink,
     Code2,
+    Linkedin,
 } from "lucide-react";
 import { useAnimate } from "framer-motion";
+import { XIcon } from '@/components/ui/XIcon';
 
 export const ClipPathLinks = () => {
     return (
         <div className="divide-y border divide-[#8c52ff]/20 border-[#8c52ff]/20">
             <div className="grid grid-cols-2 divide-x divide-[#8c52ff]/20">
-                <LinkBox Icon={Github} href="https://github.com/arthachain" />
+                <LinkBox Icon={Github} href="https://github.com/Arthachain" />
                 <LinkBox Icon={FileText} href="/dev/docs" />
             </div>
-            <div className="grid grid-cols-4 divide-x divide-[#8c52ff]/20">
-                <LinkBox Icon={Twitter} href="https://twitter.com/arthachain" />
-                <LinkBox Icon={MessageCircle} href="https://discord.gg/arthachain" />
+            <div className="grid grid-cols-5 divide-x divide-[#8c52ff]/20">
                 <LinkBox Icon={Send} href="https://t.me/arthachain" />
+                <LinkBox Icon={MessageCircle} href="https://discord.gg/NN4R3jd63c" />
+                <LinkBox Icon={Linkedin} href="https://www.linkedin.com/company/arthachain" />
+                <LinkBox Icon="XIcon" href="https://x.com/arthachain" />
                 <LinkBox Icon={Code2} href="https://medium.com/@arthachain" />
             </div>
             <div className="grid grid-cols-3 divide-x divide-[#8c52ff]/20">
@@ -55,7 +57,7 @@ const EXIT_KEYFRAMES = {
 };
 
 type LinkBoxProps = {
-    Icon: React.ComponentType<{ className?: string }>;
+    Icon: React.ComponentType<{ className?: string }> | 'XIcon';
     href: string;
     imgSrc?: string;
     className?: string;
@@ -113,6 +115,13 @@ const LinkBox = ({ Icon, href, imgSrc, className }: LinkBoxProps) => {
             href={href}
             target={href.startsWith('http') ? "_blank" : undefined}
             rel={href.startsWith('http') ? "noopener noreferrer" : undefined}
+            onClick={(e) => {
+                // Special handling for Discord links
+                if (href.includes('discord.gg')) {
+                    e.preventDefault();
+                    window.open(href, '_blank', 'noopener,noreferrer');
+                }
+            }}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
             className="relative grid h-20 w-full place-content-center sm:h-28 md:h-36 text-white bg-black hover:bg-black transition-colors"
@@ -123,6 +132,8 @@ const LinkBox = ({ Icon, href, imgSrc, className }: LinkBoxProps) => {
                     alt="custom icon"
                     className={className ?? "max-h-10 sm:max-h-16 md:max-h-20 object-contain"}
                 />
+            ) : Icon === 'XIcon' ? (
+                <XIcon className="text-xl sm:text-3xl md:text-4xl" size={32} />
             ) : (
                 <Icon className="text-xl sm:text-3xl md:text-4xl" />
             )}
@@ -138,6 +149,8 @@ const LinkBox = ({ Icon, href, imgSrc, className }: LinkBoxProps) => {
                         alt="custom icon hover"
                         className={className ?? "max-h-10 sm:max-h-16 md:max-h-20 object-contain"}
                     />
+                ) : Icon === 'XIcon' ? (
+                    <XIcon className="text-xl sm:text-3xl md:text-4xl" size={32} />
                 ) : (
                     <Icon className="text-xl sm:text-3xl md:text-4xl" />
                 )}

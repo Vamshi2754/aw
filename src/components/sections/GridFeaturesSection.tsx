@@ -1,5 +1,6 @@
 'use client';
 
+import React from 'react';
 import { Brain, Cpu, Fingerprint, TrendingUp, Layers, Building2 } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { FeatureCard } from '@/components/ui/grid-feature-cards';
@@ -79,10 +80,16 @@ type ViewAnimationProps = {
 };
 
 function AnimatedContainer({ className, delay = 0.1, children }: ViewAnimationProps) {
+    const [isMounted, setIsMounted] = React.useState(false);
     const shouldReduceMotion = useReducedMotion();
 
-    if (shouldReduceMotion) {
-        return <>{children}</>;
+    React.useEffect(() => {
+        setIsMounted(true);
+    }, []);
+
+    // Always render the same structure on server and initial client render
+    if (!isMounted || shouldReduceMotion) {
+        return <div className={className}>{children}</div>;
     }
 
     return (

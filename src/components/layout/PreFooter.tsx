@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function PreFooter() {
     return (
@@ -12,17 +13,14 @@ export default function PreFooter() {
                         {/* Logo */}
                         <div className="mb-10 sm:mb-16">
                             <div className="flex items-center gap-3 mb-2">
-                                <div className="w-10 h-10 sm:w-11 sm:h-11 bg-black flex items-center justify-center">
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        className="w-6 h-6 sm:w-7 sm:h-7"
-                                        stroke="white"
-                                        strokeWidth="2.5"
-                                        strokeLinecap="square"
-                                    >
-                                        <path d="M12 2L12 22M2 12L22 12M5 5L19 19M19 5L5 19" />
-                                    </svg>
+                                <div className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center">
+                                    <Image
+                                        src="/logo-192.png"
+                                        alt="ArthaChain Logo"
+                                        width={44}
+                                        height={44}
+                                        className="w-full h-full object-contain"
+                                    />
                                 </div>
                                 <div className="flex items-baseline gap-2.5">
                                     <span className="text-2xl sm:text-[32px] font-black tracking-tight leading-none">ARTHACHAIN</span>
@@ -40,24 +38,34 @@ export default function PreFooter() {
                             </h3>
                             <ul className="flex flex-wrap gap-4 sm:block sm:space-y-3">
                                 <li>
-                                    <Link href="#" className="text-[14px] sm:text-[15px] font-normal hover:opacity-60 transition-opacity">
-                                        DISCORD
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link href="#" className="text-[14px] sm:text-[15px] font-normal hover:opacity-60 transition-opacity">
-                                        TWITTER
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link href="#" className="text-[14px] sm:text-[15px] font-normal hover:opacity-60 transition-opacity">
-                                        GITHUB
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link href="#" className="text-[14px] sm:text-[15px] font-normal hover:opacity-60 transition-opacity">
+                                    <a href="https://t.me/arthachain" target="_blank" rel="noopener noreferrer" className="text-[14px] sm:text-[15px] font-normal hover:opacity-60 transition-opacity">
                                         TELEGRAM
-                                    </Link>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://github.com/Arthachain" target="_blank" rel="noopener noreferrer" className="text-[14px] sm:text-[15px] font-normal hover:opacity-60 transition-opacity">
+                                        GITHUB
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.linkedin.com/company/arthachain" target="_blank" rel="noopener noreferrer" className="text-[14px] sm:text-[15px] font-normal hover:opacity-60 transition-opacity">
+                                        LINKEDIN
+                                    </a>
+                                </li>
+                                <li>
+                                    <a 
+                                        href="https://discord.gg/NN4R3jd63c" 
+                                        target="_blank" 
+                                        rel="noopener noreferrer" 
+                                        className="text-[14px] sm:text-[15px] font-normal hover:opacity-60 transition-opacity"
+                                    >
+                                        DISCORD
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://x.com/arthachain" target="_blank" rel="noopener noreferrer" className="text-[14px] sm:text-[15px] font-normal hover:opacity-60 transition-opacity">
+                                        X (TWITTER)
+                                    </a>
                                 </li>
                             </ul>
                         </div>

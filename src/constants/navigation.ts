@@ -54,7 +54,7 @@ export const mainNavigation: NavCategory[] = [
             { label: 'Validator Hub', href: '#validators', description: 'Run a validator' },
             { label: 'Bounties & Grants', href: '#bounties', description: 'Funding opportunities' },
             { label: 'Tutorials', href: '#tutorials', description: 'Step-by-step guides' },
-            { label: 'GitHub', href: 'https://github.com/arthachain', description: 'Source code', external: true },
+            { label: 'GitHub', href: 'https://github.com/Arthachain', description: 'Source code', external: true },
         ],
     },
     {
@@ -95,11 +95,11 @@ export const mainNavigation: NavCategory[] = [
             { label: 'Careers', href: '#careers', description: 'Join the team' },
             { label: 'Newsletter', href: '#newsletter', description: 'Stay updated' },
             { label: 'FAQ', href: '/faq', description: 'Common questions answered' },
-            { label: 'Discord', href: 'https://discord.gg/arthachain', description: 'Join our Discord', external: true },
-            { label: 'X (Twitter)', href: 'https://twitter.com/arthachain', description: 'Follow us on X', external: true },
             { label: 'Telegram', href: 'https://t.me/arthachain', description: 'Join Telegram group', external: true },
-            { label: 'GitHub', href: 'https://github.com/arthachain', description: 'View source code', external: true },
-            { label: 'LinkedIn', href: 'https://linkedin.com/company/arthachain', description: 'Connect on LinkedIn', external: true },
+            { label: 'GitHub', href: 'https://github.com/Arthachain', description: 'View source code', external: true },
+            { label: 'LinkedIn', href: 'https://www.linkedin.com/company/arthachain', description: 'Connect on LinkedIn', external: true },
+            { label: 'Discord', href: 'https://discord.gg/NN4R3jd63c', description: 'Join our Discord', external: true },
+            { label: 'X (Twitter)', href: 'https://x.com/arthachain', description: 'Follow us on X', external: true },
         ],
     },
 ];
@@ -113,7 +113,7 @@ export const footerNavigation = {
     ],
     developers: [
         { label: 'Documentation', href: '/docs' },
-        { label: 'GitHub', href: 'https://github.com/arthachain', external: true },
+        { label: 'GitHub', href: 'https://github.com/Arthachain', external: true },
         { label: 'Testnet', href: '#testnet' },
         { label: 'SDKs', href: '#sdks' },
     ],
@@ -133,28 +133,28 @@ export const footerNavigation = {
 
 export const socialLinks = [
     {
-        name: 'Discord',
-        href: 'https://discord.gg/arthachain',
-        icon: 'discord',
-    },
-    {
-        name: 'X (Twitter)',
-        href: 'https://twitter.com/arthachain',
-        icon: 'twitter',
-    },
-    {
         name: 'Telegram',
         href: 'https://t.me/arthachain',
         icon: 'telegram',
     },
     {
         name: 'GitHub',
-        href: 'https://github.com/arthachain',
+        href: 'https://github.com/Arthachain',
         icon: 'github',
     },
     {
         name: 'LinkedIn',
-        href: 'https://linkedin.com/company/arthachain',
+        href: 'https://www.linkedin.com/company/arthachain',
         icon: 'linkedin',
+    },
+    {
+        name: 'Discord',
+        href: 'https://discord.gg/NN4R3jd63c',
+        icon: 'discord',
+    },
+    {
+        name: 'X (Twitter)',
+        href: 'https://x.com/arthachain',
+        icon: 'x',
     },
 ];

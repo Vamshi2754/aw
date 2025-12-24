@@ -46,7 +46,7 @@ const features = [
         icon: Globe,
         description: 'Open-source core repositories: consensus engine, storage layer, SVDB, comprehensive SDKs, and more.',
         cta: 'Explore GitHub →',
-        href: 'https://github.com/arthachain',
+        href: 'https://github.com/Arthachain',
     },
 ];
 
@@ -205,10 +205,16 @@ type ViewAnimationProps = {
 };
 
 function AnimatedContainer({ className, delay = 0.1, children }: ViewAnimationProps) {
+    const [isMounted, setIsMounted] = React.useState(false);
     const shouldReduceMotion = useReducedMotion();
 
-    if (shouldReduceMotion) {
-        return <>{children}</>;
+    React.useEffect(() => {
+        setIsMounted(true);
+    }, []);
+
+    // Always render the same structure on server and initial client render
+    if (!isMounted || shouldReduceMotion) {
+        return <div className={className}>{children}</div>;
     }
 
     return (

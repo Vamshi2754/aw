@@ -1,4 +1,5 @@
-import { Calendar, User, Clock, ArrowLeft, Share2, Twitter, Linkedin, Facebook } from 'lucide-react';
+import { Calendar, User, Clock, ArrowLeft, Share2, Linkedin, Facebook } from 'lucide-react';
+import { XIcon } from '@/components/ui/XIcon';
 import Link from 'next/link';
 
 // Required for static export
